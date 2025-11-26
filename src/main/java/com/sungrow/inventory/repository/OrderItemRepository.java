@@ -1,7 +1,6 @@
 package com.sungrow.inventory.repository;
 
 import com.sungrow.inventory.dto.report.SalesReportResponse;
-import com.sungrow.inventory.dto.report.SalesReportResponseTest;
 import com.sungrow.inventory.entity.OrderItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

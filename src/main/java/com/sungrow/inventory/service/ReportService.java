@@ -2,7 +2,6 @@ package com.sungrow.inventory.service;
 
 import com.sungrow.inventory.dto.report.InventoryReportResponse;
 import com.sungrow.inventory.dto.report.SalesReportResponse;
-import com.sungrow.inventory.dto.report.SalesReportResponseTest;
 import com.sungrow.inventory.entity.Product;
 import com.sungrow.inventory.repository.OrderItemRepository;
 import com.sungrow.inventory.repository.ProductRepository;

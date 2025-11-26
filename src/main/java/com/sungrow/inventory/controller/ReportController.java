@@ -2,7 +2,6 @@ package com.sungrow.inventory.controller;
 
 import com.sungrow.inventory.dto.report.InventoryReportResponse;
 import com.sungrow.inventory.dto.report.SalesReportResponse;
-import com.sungrow.inventory.dto.report.SalesReportResponseTest;
 import com.sungrow.inventory.service.ReportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
