@@ -2,6 +2,7 @@ package com.sungrow.inventory.service;
 
 import com.sungrow.inventory.dto.report.InventoryReportResponse;
 import com.sungrow.inventory.dto.report.SalesReportResponse;
+import com.sungrow.inventory.dto.report.SalesReportResponseTest;
 import com.sungrow.inventory.entity.Product;
 import com.sungrow.inventory.repository.OrderItemRepository;
 import com.sungrow.inventory.repository.ProductRepository;
@@ -26,16 +27,7 @@ public class ReportService {
     @Transactional(readOnly = true)
     public List<SalesReportResponse> getSalesReport(LocalDateTime start, LocalDateTime end) {
         log.info("Generating sales report from {} to {}", start, end);
-        List<Object[]> results = orderItemRepository.getSalesReport(start, end);
-
-        return results.stream()
-                .map(row -> SalesReportResponse.builder()
-                        .productId(((Number) row[0]).longValue())
-                        .productName((String) row[1])
-                        .totalQuantitySold(((Number) row[2]).longValue())
-                        .totalRevenue((BigDecimal) row[3])
-                        .build())
-                .collect(Collectors.toList());
+        return orderItemRepository.getSalesReport(start, end);
     }
 
     @Transactional(readOnly = true)
