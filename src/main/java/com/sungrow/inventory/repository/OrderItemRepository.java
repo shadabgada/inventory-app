@@ -14,8 +14,6 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
 
     List<OrderItem> findByOrderId(Long orderId);
 
-    List<OrderItem> findByProductId(Long productId);
-
     @Query("SELECT oi.product.id as productId, oi.product.name as productName, " +
            "SUM(oi.quantity) as totalQuantitySold, SUM(oi.subtotal) as totalRevenue " +
            "FROM OrderItem oi " +

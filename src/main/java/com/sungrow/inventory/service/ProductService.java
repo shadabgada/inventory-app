@@ -82,4 +82,12 @@ public class ProductService {
         return productMapper.toResponse(updatedProduct);
     }
 
+    @Transactional
+    public List<ProductResponse> searchByKey(String keyword) {
+        return productRepository.searchByName(keyword)
+                .stream()
+                .map(product -> productMapper.toResponse(product))
+                .collect(Collectors.toList());
+    }
+
 }

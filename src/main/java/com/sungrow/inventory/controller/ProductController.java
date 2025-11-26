@@ -67,4 +67,10 @@ public class ProductController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<ProductResponse>> searchProduct(@RequestParam String keyword) {
+        List<ProductResponse> response = productService.searchByKey(keyword);
+        return ResponseEntity.ok(response);
+    }
+
 }

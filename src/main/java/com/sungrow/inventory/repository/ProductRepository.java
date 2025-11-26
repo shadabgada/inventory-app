@@ -26,4 +26,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM Product p WHERE p.stockQuantity < :threshold AND p.active = true")
     List<Product> findLowStockProducts(@Param("threshold") Integer threshold);
 
+    @Query("SELECT p FROM Product p WHERE p.name like CONCAT('%', :keyword, '%')")
+    List<Product> searchByName(@Param("keyword") String keyword);
 }
