@@ -126,9 +126,11 @@ public class OrderService {
     @Transactional
     public OrderResponse updateOrderStatus(Long id, OrderStatus newStatus) {
         log.info("Updating order {} to status: {}", id, newStatus);
+        if (newStatus == OrderStatus.CANCELLED) {
+            cancelOrder(id);
+        }
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found with ID: " + id));
-
         if (!order.getStatus().canTransitionTo(newStatus)) {
             throw new InvalidOrderStateException(
                     String.format("Invalid state transition from %s to %s", order.getStatus(), newStatus));
