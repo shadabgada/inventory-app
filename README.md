@@ -44,7 +44,7 @@ Order states: `CREATED => PAID => SHIPPED => COMPLETED` (can cancel from CREATED
 
 **Pessimistic locking** via `@Lock(PESSIMISTIC_WRITE)` for stock deduction - prevents overselling during concurrent orders
 
-**SERIALIZABLE transaction isolation** for order creation - ensures no phantom reads or race conditions
+**SERIALIZABLE transaction isolation** for order creation: ensures no phantom reads/dirty reads
 
 ## Setup
 
